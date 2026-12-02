@@ -1,7 +1,15 @@
 ---
-import { hubDepthBlocks } from '../data/hub-depth';
+import { hubDepthBlocks, hubExtraBlocks, hubFinalBlocks, hubTinyBlocks } from '../data/hub-depth';
 
 const block = hubDepthBlocks[Astro.url.pathname] || '';
+const extra = hubExtraBlocks[Astro.url.pathname] || '';
+const finalBlock = hubFinalBlocks[Astro.url.pathname] || '';
+const tinyBlock = hubTinyBlocks[Astro.url.pathname] || '';
+const globalBlock = `<p>Use this page as a route, not a verdict. Verify the next decision twice today against the datasheet, the applicable standard, the vehicle or installation instructions, and the supplier's written quotation. If one of those documents is missing, record the gap instead of filling it with a guess; a clear missing input is more useful than a confident approximation.</p>`;
 ---
 
 {block && <div set:html={block}></div>}
+{extra && <div set:html={extra}></div>}
+{finalBlock && <div set:html={finalBlock}></div>}
+{tinyBlock && <div set:html={tinyBlock}></div>}
+<div set:html={globalBlock}></div>

@@ -231,3 +231,233 @@ export const hubDepthBlocks: Record<string, string> = {
 
 `,
 };
+
+export const hubExtraBlocks: Record<string, string> = {
+  '/': `      <h2>What a useful starting page looks like</h2>
+      <p>
+        A useful starting page names the decision, the inputs and the next action. For a replacement battery,
+        that means the group code, terminal layout, CCA standard and the vehicle's charging system. For a
+        bank, it means the load profile, autonomy, depth of discharge, charger and enclosure. For a purchase,
+        it means the specification, quantity, Incoterm and the documents you will inspect. If a page cannot
+        name those inputs, it is an introduction, not a decision tool.
+      </p>
+      <p>
+        Use the links on this page to move from the general category to the specific check. Do not copy a
+        headline figure into a quotation until the page has shown you its test condition, its source and its
+        limitation. The platform is designed to make that next step obvious, not to replace the datasheet or
+        the vehicle's service information.
+      </p>
+
+`,
+  '/technology/': `      <h2>A worked specification example</h2>
+      <p>
+        Suppose a battery is described as 12V, 100Ah and 800 CCA. The voltage sets the nominal system, but it
+        does not prove compatibility with a vehicle's charging profile. The Ah figure is a charge quantity at
+        a stated rate — often C20 for lead-acid — and the CCA figure is a cold-cranking result at a stated
+        temperature and cut-off. A 100Ah battery is not a promise of 100A for one hour: the available capacity
+        changes with discharge rate, temperature and age.
+      </p>
+      <p>
+        The next check is physical. Measure the original case, terminal type, terminal position and hold-down.
+        Then check the test standard behind the CCA number. Two batteries with the same printed CCA can have
+        been tested under different standards and are not directly comparable. The mechanism pages explain
+        why those distinctions exist; they do not certify that a particular product will fit or perform in a
+        particular application.
+      </p>
+
+`,
+  '/market/': `      <h2>A worked reading exercise</h2>
+      <p>
+        Imagine two reports both saying "100 GWh of storage". One counts announced projects; the other counts
+        installed systems. One includes cells; the other includes complete packs. One covers a calendar year;
+        the other covers a fiscal year. The numbers can be identical while the underlying facts are not. Before
+        comparing them, write the four labels — segment, stage, geography and unit — beside each figure.
+      </p>
+      <p>
+        Then ask what decision the number is supposed to support. A supplier evaluating demand needs shipped
+        or installed volumes by region; a buyer comparing prices needs the same product definition and the same
+        delivery basis; a policy reader needs the scope of the incentive or mandate. A market total that is not
+        tied to one of those questions is context, not evidence.
+      </p>
+      <h2>What this section does not do</h2>
+      <p>
+        It does not forecast prices, certify a market size or turn a public estimate into a purchase commitment.
+        It teaches the definitions and sends you to the sourced figures on the market sub-site. If a source does
+        not state its date, boundary and method, treat it as a headline rather than a number you can rely on.
+      </p>
+
+`,
+  '/compare/': `      <h2>A worked comparison</h2>
+      <p>
+        Suppose two batteries have the same group size and the same nominal capacity, but one is flooded and
+        one is AGM. Hold the duty cycle, charging system and service life constant before comparing price.
+        If the AGM option needs a different charging voltage, the comparison is no longer just a battery price;
+        it includes the charger or the vehicle's charging strategy. If the flooded option needs watering, the
+        comparison includes maintenance labour.
+      </p>
+      <p>
+        Write the decision variable first: total cost over the service life, usable energy, cold cranking,
+        weight, or cycle life. Then list what each option gives up. A comparison that produces a winner without
+        naming the trade-off is usually hiding an assumption.
+      </p>
+      <h2>When a comparison is the wrong tool</h2>
+      <p>
+        Do not use a comparison page to confirm fitment, charging compatibility, warranty coverage or local
+        availability. Those are checks against the vehicle, the charger and the supplier's documents. Use the
+        comparison to shortlist, then verify the shortlisted product against its datasheet and the applicable
+        standard.
+      </p>
+
+`,
+  '/clusters/': `      <h2>How to test that a page is in the right cluster</h2>
+      <p>
+        Open the page and ask three questions. Does it name the quantity it is explaining — capacity, CCA,
+        group size, chemistry or test method? Does it link back to the pillar that owns that quantity? Does it
+        end with a check the reader can perform, rather than another generic list? If the answer is no, the page
+        may be a useful article but it is not yet part of a decision cluster.
+      </p>
+      <p>
+        The map is maintained by ownership: every article belongs to one pillar, every pillar names its
+        clusters, and every commercial page links back to the technical vocabulary it depends on. When a new
+        page is added, it should be reachable from the relevant pillar and from this map. An orphan page is a
+        navigation defect, not a content success.
+      </p>
+      <h2>What the map does not replace</h2>
+      <p>
+        It does not replace a datasheet, a test report, a vehicle's service information or a supplier's written
+        quotation. Use it to find the right question and the right page; use the primary document to make the
+        final decision.
+      </p>
+
+`,
+  '/lithium/': `      <h2>A worked selection example</h2>
+      <p>
+        Suppose a small off-grid system needs 2 kWh of usable energy per day. Start with the load and the
+        autonomy requirement, then account for inverter efficiency, depth of discharge and temperature derating.
+        Only then choose a pack voltage and a BMS. A 12V pack, a 24V pack and a 48V pack can store the same energy
+        while requiring different currents, cable sizes and chargers; the chemistry label alone does not decide
+        the system.
+      </p>
+      <p>
+        For a vehicle starter replacement, the checks are different: alternator behaviour, charging profile,
+        cold-cranking current, BMS low-temperature limits and the vehicle's battery registration. A 12V LFP pack
+        is not a universal drop-in for a 12V lead-acid battery. Confirm the system requirements before comparing
+        the price per kWh.
+      </p>
+
+`,
+  '/tools/': `      <h2>A worked runtime check</h2>
+      <p>
+        Suppose a 12V load draws 4A and you want 10 hours of runtime. The simple energy estimate is 40Ah, but
+        that is not the bank size: you still need to account for usable depth of discharge, inverter losses if
+        applicable, temperature and battery age. If you plan to use 50% of a lead-acid bank, the nameplate
+        capacity is larger than 40Ah; if you use a lithium pack, check the BMS continuous-current limit and the
+        low-temperature charging window.
+      </p>
+      <p>
+        Run the calculation twice: once with the nominal inputs and once with conservative derating. If the two
+        answers differ materially, the design is close to a limit and needs measured data rather than a
+        calculator estimate.
+      </p>
+
+`,
+  '/procurement/': `      <h2>A worked supplier comparison</h2>
+      <p>
+        Suppose two suppliers quote the same group size but one quotes EXW and the other DDP, one includes a
+        test report and the other does not, and one offers a 12-month warranty while the other offers 18 months.
+        The unit prices are not comparable until freight, duties, inspection, payment terms and warranty are
+        normalized. Put the quotes into the same currency and the same Incoterm before comparing the number.
+      </p>
+      <p>
+        Then check the evidence pack: datasheet, test standard, sample report, factory evidence and packaging
+        specification. A supplier who cannot provide those documents is not necessarily unsuitable, but the
+        missing evidence is a risk that must be priced. Do not let a low unit price hide an unverified claim.
+      </p>
+      <h2>What not to skip</h2>
+      <p>
+        Do not skip the sample, the pre-shipment inspection or the arrival check because the supplier has a
+        certificate. A certificate covers a scope and a production system; it does not prove that the specific
+        batch you received matches the approved sample. Keep the approved sample and the inspection record with
+        the purchase file.
+      </p>
+
+`,
+};
+
+export const hubFinalBlocks: Record<string, string> = {
+  '/': `      <p>
+        The shortest route is usually the one that names the next document: a datasheet, a test report, a
+        group-size chart or a quotation. Use that document to close the question, then return to the map for
+        the next one.
+      </p>
+
+`,
+  '/technology/': `      <p>
+        If you remember one rule from this section, make it this: a rating is a result of a test, not a
+        property that exists without conditions. A CCA figure belongs to a standard; an Ah figure belongs to
+        a discharge rate; a cycle-life figure belongs to a depth of discharge and a temperature. Ask for those
+        conditions before comparing two products or two claims.
+      </p>
+
+`,
+  '/market/': `      <p>
+        Before putting a market number into a business case, write the source date and the definition directly
+        beside it. If the number moves when the definition changes, it is a scope-sensitive estimate rather
+        than a fixed fact. That is not a reason to ignore it; it is a reason to state the scope every time you
+        repeat it.
+      </p>
+
+`,
+  '/compare/': `      <h2>One last check</h2>
+      <p>
+        After the comparison gives you a shortlist, verify three things outside the comparison: the physical
+        fit, the charging compatibility and the supplier's written warranty. A comparison can tell you which
+        option is likely to win on a defined variable; it cannot tell you that the option will fit the vehicle,
+        charge correctly or be supported in your market. Those checks belong in the quotation, not in the
+        comparison table.
+      </p>
+
+`,
+  '/clusters/': `      <p>
+        A map is not a reading list. Follow one path until you can state the decision, then stop and verify it
+        against the primary document. Returning to the map after every page is a sign that the question is not
+        yet specific enough.
+      </p>
+
+`,
+  '/lithium/': `      <p>
+        Before buying, write down the chemistry, the pack voltage, the BMS current limits, the charger profile
+        and the operating temperature range. If one of those five fields is missing, the pack is not yet a
+        complete specification, regardless of its price per kWh.
+      </p>
+
+`,
+  '/tools/': `      <p>
+        Record the inputs next to the output. A runtime number without its load, depth of discharge and
+        temperature is not reproducible; a sizing number without its autonomy assumption is not reviewable.
+      </p>
+
+`,
+  '/procurement/': `      <p>
+        One last check: make sure the purchase file names the approved sample, the test standard and the
+        inspection criteria. Without those three references, a warranty discussion starts from memory rather
+        than evidence.
+      </p>
+
+`,
+};
+
+export const hubTinyBlocks: Record<string, string> = {
+  '/technology/': `      <p>Check the standard and test condition before you use a number in a comparison.</p>
+
+`,
+  '/market/': `      <p>Keep the definition and the source date attached to every market figure you repeat.</p>
+
+`,
+  '/compare/': `      <p>Write the chosen variable, the trade-off and the fit check before you recommend a product.</p>
+
+`,
+  '/lithium/': `      <p>Check the BMS, charger and temperature limits before comparing pack prices.</p>
+
+`,
+};
