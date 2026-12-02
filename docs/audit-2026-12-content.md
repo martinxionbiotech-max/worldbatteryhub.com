@@ -1,0 +1,351 @@
+# World Battery Hub — 全站内容审计
+
+**审计日期：** 2026-12-02  
+**审计对象：** `worldbatteryhub.com` 主站  
+**构建：** `/home/ubuntu/work/worldbatteryhub.com`，`npm run build` 通过  
+**产物：** 217 个 HTML 页面、217 条 sitemap URL、434 个 `index.md` 侧车  
+**线上一致性：** 本地 `dist/_astro/index.9EgA52vQ.css` 与线上首页引用一致；本报告按同一构建审计，不把旧的构建结果混入。
+
+> 范围说明：本次只审计主域 `worldbatteryhub.com`。页脚链接到的 `data / technology / testing / manufacturer / market` 五个子域是独立内容面，未计入 217 页和本报告分数。  
+> 数据边界：没有 Search Console、Ahrefs、Semrush 或关键词量工具；本报告不编造搜索量、排名或流量。准确性部分为“已确认缺陷 + 抽样复核”，不是 217 页逐条事实核查。
+
+---
+
+## 1. 结论先行
+
+### 内容镜头总分：43.3 / 100
+
+| 维度 | 权重 | 得分 | 加权分 | 核心证据 |
+|---|---:|---:|---:|---|
+| 准确性 | 25% | 35 | 8.75 | 35 个商品页共用一段来自多肽/实验室产品的 FAQ；“laboratory research only”“HPLC chromatogram”“COA”与车用铅酸电池不符；价格由公式生成，不是供应商报价 |
+| 内容深度 | 20% | 40 | 8.00 | 正文中位 629–666 词；14 页 <400 词，70 页 400–599 词；仅 1 页 >1,500 词 |
+| 原创性 | 15% | 20 | 3.00 | 35 个商品页全部落在同一个 5-gram 重复簇；595 对商品页 >0.12，514 对 >0.5；编辑内容仅 1 对轻微重合 |
+| 读者价值 | 15% | 60 | 9.00 | 编辑页写得清楚、直接回答、表格多；但 177 个标题超 60 字符，商品模板和占位联系方式削弱可信度 |
+| 结构与内链 | 10% | 95 | 9.50 | 0 孤儿页、0 断链、点击深度 0–2、217 页 H1=1、217 页 BreadcrumbList |
+| 证据 | 10% | 10 | 1.00 | 217 页中真实站外链接只有 1 条、1 个域名；页面里的 Source 字段多数是纯文本 |
+| 覆盖 | 5% | 80 | 4.00 | 217 页覆盖 18 个栏目；但 market、recycling、safety-transport、applications 等入口页偏薄 |
+
+**总加权分：43.25 → 43.3 / 100。**
+
+这不是“页面打不开”的问题。技术底座反而相当完整：0 断链、0 孤儿、0 canonical 冲突、0 H1 异常、所有页面有 JSON-LD。真正拖分的是**商品模板中的错误内容、商品目录的模板化重复、标题/描述系统、外部证据和信任页**。
+
+---
+
+## 2. 必须先处理的 P0
+
+### P0-1：35 个商品页的 FAQ 是别行业模板
+
+35 个商品页都出现：
+
+- `Is ... for human use?`
+- `No. It is supplied for laboratory research only, not for human or veterinary use...`
+- `A batch-specific COA with HPLC chromatogram and method, MS confirmation, MSDS...`
+
+这是多肽/实验室试剂的模板，不是汽车铅酸电池的 FAQ。它同时出现在可见正文和 `FAQPage` JSON-LD 中，等于把错误内容主动送给搜索引擎和 AI。
+
+实测：
+
+- 35/35 商品页含 `laboratory research only`
+- 35/35 商品页含 `HPLC chromatogram`
+- 35/35 商品页含 `for human use`
+
+示例页面：
+
+`/lead-acid/products/din66-mf-equivalent-powsea-car-lead-acid-battery/`
+
+**影响：** 准确性直接失真；商品页的商业信任被破坏；FAQPage 结构化数据变成错误答案。
+
+### P0-2：商品价格是公式生成的，不是报价
+
+`src/pages/lead-acid/products/[product].astro` 中：
+
+```ts
+const priceUsd = Math.min(150, Math.max(30, Math.round(30 + capNum * 0.6)));
+```
+
+页面显示：
+
+`Indicative price: 70 USD per unit`
+
+JSON-LD 同时写：
+
+- `offers.price = 70`
+- `offers.availability = InStock`
+- `priceValidUntil = 2027-12-31`
+
+但 `/contact/` 明确写：
+
+> Pricing is quotation-based: no price list is published, and no price on this site is an offer.
+
+**影响：** 页面、schema、contact 三处互相矛盾；价格不是供应商报价，`InStock` 也没有库存依据。这是数据站最不能出现的一类“看似精确、实际编造”的数字。
+
+### P0-3：35 个商品页是一个 100% 连通的重复簇
+
+按 `<main>` 正文做 5-gram Jaccard：
+
+- 596 对页面 >0.12
+- 其中 595 对是商品页 × 商品页
+- 514 对商品页 >0.5
+- 35 个商品页在 >0.5 阈值下全部落入**同一个连通簇**
+
+最高几对：
+
+| 页面 A | 页面 B | 正文相似度 |
+|---|---|---:|
+| `powsea-nissan-oem-battery-manufacturer-supply` | `toyota-oem-battery-manufacturer-supply` | 0.867 |
+| `55b24l-55b24r-battery-oem-manufacturer` | `55b24l-mf-best-equivalent` | 0.759 |
+| `80d23l-battery-equivalent-bulk-supply-powsea-battery-manufacturer` | `55b24l-mf-best-equivalent` | 0.704 |
+| `din66-mf-equivalent-powsea-car-lead-acid-battery` | `din88-mf-equivalent-powsea-car-lead-acid-battery` | 0.704 |
+
+这不是共享页头/页脚的模板地板：这里用的是 `<main>` 正文。商品页正文约 433–507 词，其中大部分是同一套“这是什么电池 / 等效型号 / 规格表 / FAQ”模板。
+
+**影响：** 35 个商业页互相稀释，Google 很难判断哪一页对应哪个型号；用户看到的差异主要是规格表，不是独立判断。修复方向不是继续加通用段落，而是：
+
+- 每个 SKU 写独有的适配车型/终端位置/冷启动场景/替代关系；或
+- 把同规格变体合并成一个型号页 + 规格表，旧 URL 做 301/noindex，不保留 35 个近似页。
+
+---
+
+## 3. SEO 元数据：技术合格，文案不合格
+
+### 3.1 标题
+
+- 217 页中 **177 页 title >60 字符**
+- 中位 **73 字符**
+- 分桶：<30 字符 2 页；30–60 字符 38 页；61–70 字符 48 页；71–80 字符 87 页；80+ 字符 42 页
+- **42 页即使去掉 ` | World Battery Hub` 仍 >60 字符**；其余主要是品牌后缀造成
+- 0 重复标题；2 页 <30 字符（`/about/` 23、`/contact/` 25）
+
+示例：
+
+- `/basics/battery-recycling-importers/` — 100 字符
+- `/lead-acid/products/powsea-nissan-oem-battery-manufacturer-supply/` — 98 字符
+- `/procurement/testing-equipment-distributors/` — 94 字符
+
+`BaseLayout.astro` 当前逻辑是无条件：
+
+```ts
+const fullTitle = title.includes('World Battery Hub') ? title : `${title} | ${BRAND}`;
+```
+
+**判断：** 不是标题数据全部写错，而是模板没有“放得下才拼品牌”的 60 字符上限。先修模板可回收约 135 页；剩余 42 页需要逐页改写源标题。
+
+### 3.2 描述
+
+按内容审计的 140–155 字符目标：
+
+- 140–155：**106 页**
+- <140：**11 页**
+- 156–160：18 页
+- 161–165：19 页
+- >165：**63 页**
+- 不在 140–155：**111 页**
+
+`site-audit.py` 的 140–165 口径报 **74 页越界**；两个数不矛盾：脚本把 156–165 当作可接受，内容口径更严格。报告采用更严格的 140–155，同时保留脚本数以便复现。
+
+问题集中在：
+
+- 35 个商品页：`description` 来自 `products.json`，多为 180–257 字符的供应商营销文案；11 条含 `🔗`，9 条含 `factory direct`，5 条含 `ISO9001`，且没有对应链接
+- 栏目页和 hub：`/recycling/` 183、`/contact/` 201、`/procurement/` 189、`/about/` 195、`/methodology/` 204
+- 11 页偏短：`/disclaimer/` 129、`/accessibility/` 126、`/technology/` 127、`/basics/battery-chemistry-basics/` 139、`/lead-acid/products/din66.../` 121 等
+
+`site-audit.py` 的证据：
+
+```text
+title        median 73 | out of range 177 | empty 0
+description  median 154 | out of range 74 | empty 0
+```
+
+---
+
+## 4. 内容深度：编辑页不差，入口页和商品页偏薄
+
+按渲染后的 `<main>` 正文统计：
+
+| 栏目 | 页数 | 中位词数 | 最小 | 最大 |
+|---|---:|---:|---:|---:|
+| lead-acid | 101 | 629 | 468 | 1,562 |
+| lithium | 38 | 666 | 371 | 1,113 |
+| basics | 20 | 783 | 677 | 1,158 |
+| procurement | 12 | 1,206 | 384 | 1,442 |
+| technology | 8 | 840 | 240 | 1,064 |
+| testing | 6 | 1,047 | 912 | 1,239 |
+| standards | 5 | 1,086 | 530 | 1,107 |
+| tools | 5 | 746 | 372 | 789 |
+| compare | 5 | 1,074 | 279 | 1,320 |
+| market | 2 | 1,109 | 270 | 1,109 |
+| root（首页） | 1 | 363 | 363 | 363 |
+
+全站分布：
+
+- <400 词：**14 页**
+- 400–599：**70 页**
+- 600–799：**52 页**
+- 800–999：**34 页**
+- 1,000–1,499：**46 页**
+- 1,500+：**1 页**
+
+最薄的入口页：
+
+- `/technology/` — 217 词
+- `/market/` — 236 词
+- `/compare/` — 251 词
+- `/clusters/` — 301 词
+- `/lithium/` — 325 词
+- `/` — 327 词
+- `/tools/` — 346 词
+- `/procurement/` — 348 词
+
+**判断：** 1,000–1,400 词的编辑文章并不算“空”，不能拿 1,800 词统一要求所有页面；但 8 个入口 hub 只有 217–348 词，和它们承载的栏目规模不匹配。优先加厚 hub，而不是把 217 页全部灌到 1,800 词。
+
+---
+
+## 5. 原创性：编辑内容独立，商品目录是重灾区
+
+按 `<main>` 正文、5-gram Jaccard >0.12：
+
+- 全站 **596 对**
+- 商品页 × 商品页：**595 对**
+- 编辑页 × 编辑页：**1 对**
+  - `/tools/charging-time-calculator/` vs `/lead-acid/charging-time-calculation/` — 0.208
+  - 这是计算器与解释页共享公式/示例，属于可接受的结构重合，不是复制页
+
+按 >0.5 的“硬重复”：
+
+- **514 对**商品页
+- 35 个商品页全部在同一连通簇
+- 编辑内容没有一对 >0.5
+
+**结论：** 不要因为全站 596 对就判断“全站都是 AI 重复”。问题是**商品目录模板**，不是 147 个左右的知识页。修复应集中到 `src/pages/lead-acid/products/[product].astro` 和 `src/data/products.json`，先处理 35 个 SKU，再做全站复测。
+
+---
+
+## 6. AIO / 结构化数据：底座强，证据弱
+
+### 已有
+
+- 217/217 页有 JSON-LD
+- `FAQPage`：172 页、443 个 Question
+- `Article`：151 页；`TechArticle`：10 页
+- `Product`：35 页
+- `BreadcrumbList`：217 页
+- `llms.txt`：218 个 URL
+- `index.md` 侧车：434 个（217 组目录侧车 + 217 个 `llms/` markdown 副本）
+- `llms-full.txt` 存在
+- `og:title`、`og:image`、`og:url`：217/217
+
+### 问题
+
+1. **`llms.txt` 列的是 217 个 `.md` 侧车和 `llms-full.txt`，不是 217 个 canonical HTML URL。** 对 AI 阅读是可用的，但如果你的 AIO 口径要求“sitemap HTML 全量覆盖”，sitemap 与 llms 的 HTML 交集是 0；报告必须写清楚这是“markdown-first 索引”，不是“HTML URL 索引”。
+2. **FAQ 数量不等于 FAQ 质量。** 443 个 Question 中 365 个唯一；35 个商品页重复同一组 3 个问题（105 个 Question），其中两个答案完全相同且内容错误。
+3. **真实站外引用只有 1 条、1 个域名。** `site-audit.py` 报 217/217 页有 external links，是因为把子域/自身链接算进去了；按 host 排除 `worldbatteryhub.com` 及其子域后，只有 `creativecommons.org` 1 条。正文里的“Source”字段多数没有 href，AI 无法核验。
+4. **共用一张 OG 图。** 217 页全部使用 `images/og-image.png`，2500×1313、124 KB；尺寸不是 1200×630，但文件可用。分享卡没有页面级区分，属于中低优先。
+
+---
+
+## 7. 信任、主体与页面完整度
+
+### 好的一面
+
+- 217 页、0 孤儿、0 断链
+- 点击深度：首页 1 页、深度 1 有 70 页、深度 2 有 146 页；无不可达页面
+- H1=1：217/217
+- canonical：217/217，0 重复
+- noindex：0
+- 法务/信任页齐全：privacy、terms、accessibility、disclaimer、safety-notice、data-use-and-citation、methodology、about、contact
+- 首页明确“informational, not a store”，没有伪装成电商
+
+### 需要业主处理
+
+- `/contact/` 三个邮箱都标注 **placeholder pending final setup**；页面自己承认不是可用收件箱
+- `/about/#operator-disclosure` 只公开法定名称 `Jinzhou Chengguang Power Source Co., Ltd.` 和 Jinzhou, Hebei；完整街道地址、统一社会信用代码、电话明确写“不公开 / 可索取”
+- 这比编造注册号好，但对外 B2B 站仍缺可核验主体信息；应把“可索取”改成明确的核验路径，或由业主提供可公开字段
+- 首页 327 词，作为 217 页知识库入口偏薄
+
+---
+
+## 8. 编辑立场：有真实观点，但分布很窄
+
+`site-audit` 的 STANCE 正则命中 **43 页**；我用更宽的正则复核得到 44 页，差异来自一个边界页，结论不变。
+
+但其中 **19 页**只是同一句：
+
+`My view as an editor, not a purchasing guarantee.`
+
+这不是编辑立场，是免责式模板。扣除后，真正有独立观点的页面约 **25 页**：
+
+- lead-acid：30 页
+- lithium：7 页
+- technology：3 页
+- basics：2 页
+- root / tools：各 1 页
+
+**procurement、standards、testing、market 几乎没有署名立场。** 这与站点“研究台/编辑判断”的定位不匹配，也是读者价值和可引用性上的缺口。
+
+---
+
+## 9. 准确性抽样
+
+本次没有能力对 217 页逐条做电池实验复核；抽样 9 个代表性页面（首页、about、contact、methodology、product、basics、technology、procurement、privacy）阅读后：
+
+- 编辑页的写作总体清楚，定义、表格、单位和直接回答结构良好
+- 未发现明显的算术自相矛盾
+- 但商品页的 FAQ 和价格是**已确认的错误**，不是抽样疑问
+- 商品描述里的 `ISO9001`、`factory direct`、`COA/HPLC` 等声明没有站内可点击来源；不能据此认定真实或虚假，但必须补来源或删除
+
+因此准确性给 35/100，而不是给“看起来写得不错”的高分。修复商品模板后，准确性可以快速回到 65–75 区间；这比再写 20 篇通用文章更有效。
+
+---
+
+## 10. 修复清单（按加权收益排序）
+
+> 编号固定；后续如果用户说“做 1、3、5”，直接按这套编号执行。  
+> 预估分增益是内容镜头加权分，不是站点七维总分；工时按单人为粗略值。
+
+| # | 优先级 | 动作 | 页数 | 预估内容分增益 | 工时 |
+|---:|---|---|---:|---:|---:|
+| 1 | P0 | 重写 35 个商品页 FAQ：删除 human use / HPLC / COA / laboratory research 模板；换成电池的充电状态、端子/极性、适配确认、质保、私标与运输问题；同步删 FAQPage 错误答案 | 35 | +7.5 | 4–6h |
+| 2 | P0 | 删除公式价格与 `InStock` 声明；商品页改为 `Price on request`，`Product` schema 不再输出无依据的 `Offer.price/availability`；与 `/contact/` 的 quotation-only 口径统一 | 35 | +4.0（同时修数据一致性） | 2–3h |
+| 3 | P0 | 给 35 个 SKU 写独有段落：适配车型/终端位置/冷启动场景/替代关系/不适用场景；同规格变体合并，旧 URL 301 或 noindex | 35 → 约 25–30 | +6.0 | 1–2 天 |
+| 4 | P1 | 修 `BaseLayout` 的标题上限：放得下才拼品牌，目标 ≤60；再逐页改写 42 个源标题本身超长的页面 | 177（其中 42 需改写） | 站点 SEO +8–10 | 4–6h |
+| 5 | P1 | 重写 111 个越界 description；商品描述去掉 emoji/无链接营销语；目标 140–155，唯一，首句可独立阅读 | 111 | 站点 SEO +5；内容读者价值 +2 | 5–7h |
+| 6 | P1 | 给编辑页补可点击来源：标准/法规/厂商文档/政府数据；没有可引标准的页面写 3 行 `Evidence note`，不要伪造链接 | 100+ | +5（证据） | 1–2 周 |
+| 7 | P1 | 替换 `/contact/` 占位邮箱；由业主提供可公开的法定地址/注册号/电话，或给出明确核验路径 | 1 | 站点完整度 +5 | 1h + 业主输入 |
+| 8 | P2 | 加厚 8 个入口 hub：technology / market / compare / clusters / lithium / tools / procurement / 首页；用现有内容写决策入口，不灌水 | 8 | +3（深度） | 1–2 天 |
+| 9 | P2 | 给 lead-acid 之外的编辑页加真实 `In my view` / `In our view` 段（推荐 + 理由 + 例外），去掉 19 页同一句模板 | 25–40 | +2（读者/权威） | 1–2 天 |
+| 10 | P2 | 统一 `llms.txt` 口径：若目标是 HTML 索引，补 217 个 canonical URL；若坚持 markdown-first，则在文件头明确说明并保留 sidecar 映射 | 1 文件 | AIO 口径修正 | 1h |
+| 11 | P3 | OG 图改为 1200×630，按栏目出 3–5 张变体；不是当前分数杀手 | 1–5 | 低 | 2h |
+
+**如果只做 1–3：** 内容分预计从 **43.3 → 约 60**，且商品页从“错误模板”变成可发布的品牌资产。  
+**如果再做 4–6：** 站点 SEO/AIO 基本面会明显改善，但内容分不会因标题变短而大幅上升。
+
+---
+
+## 11. 不要做的修复
+
+- 不要用“全站 596 对重复”判断所有页面都要重写；595 对来自 35 个商品页，编辑页只有 1 对轻微重合。
+- 不要给所有页面追加同一句 description 尾巴；这会制造新的模板足迹。
+- 不要为了满足 Product 富媒体结果编一个价格；报价制页面应接受没有价格富媒体，或由业主给公开价格区间。
+- 不要删除商品页来“消除重复”；它们承接商业查询，正确动作是差异化或合并变体。
+- 不要把子域内容算入主站 217 页；子域需要单独审计 canonical 与 sitemap。
+
+---
+
+## 12. 复现
+
+```bash
+cd /home/ubuntu/work/worldbatteryhub.com
+npm ci
+npm run build
+python3 ~/.hermes/skills/devops/static-site-content-audit/scripts/site-audit.py dist
+```
+
+关键产物：
+
+- `dist/_astro/index.9EgA52vQ.css` — 与线上首页一致
+- `dist/sitemap-0.xml` — 217 个 URL
+- `dist/llms.txt` — 218 个 markdown/llms-full URL
+- `dist/lead-acid/products/*/index.html` — 35 个商品页
+- `src/pages/lead-acid/products/[product].astro` — 商品模板与价格公式
+- `src/data/products.json` — 35 个 SKU 数据
+- `src/layouts/BaseLayout.astro` — 标题/描述/Organization/Breadcrumb 逻辑
