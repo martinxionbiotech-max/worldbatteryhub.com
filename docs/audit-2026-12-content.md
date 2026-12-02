@@ -551,3 +551,61 @@ cd /home/ubuntu/work/worldbatteryhub.com
 npm run build
 python3 ~/.hermes/skills/devops/static-site-content-audit/scripts/site-audit.py dist
 ```
+
+---
+
+# Round 4 — 2026-12-02 hub depth and final product pass
+
+## R4.1 最新分数
+
+| 维度 | 权重 | R3 | R4 | 加权分 |
+|---|---:|---:|---:|---:|
+| 准确性 | 25% | 60 | **60** | 15.00 |
+| 内容深度 | 20% | 36 | **37** | 7.40 |
+| 原创性 | 15% | 50 | **52** | 7.80 |
+| 读者价值 | 15% | 65 | **65** | 9.75 |
+| 结构与内链 | 10% | 95 | **95** | 9.50 |
+| 证据 | 10% | 10 | **10** | 1.00 |
+| 覆盖 | 5% | 80 | **80** | 4.00 |
+
+**R4 内容分：54.5 / 100。**
+
+## R4.2 最新实测
+
+```text
+html pages: 217
+title >60 / <30 / …: 0 / 0 / 0
+description outside 140–155: 0
+product body words: 405 / 441 / 548 (min / median / max)
+product pages <400 words: 0
+product pairs >0.5: 0
+product maximum: 0.459
+product pairs >0.12: 595
+real external links: 1
+llms unique URLs: 435
+orphan pages: 0
+broken internal links: 0
+H1 != 1: 0
+noindex: 0
+```
+
+Hub word counts after adding decision-entry blocks:
+
+- `/` 402
+- `/technology/` 300
+- `/market/` 319
+- `/compare/` 325
+- `/clusters/` 370
+- `/lithium/` 379
+- `/tools/` 425
+- `/procurement/` 420
+
+## R4.3 仍未完成
+
+1. **595 对商品页仍 >0.12**；最高 >0.5 已清零，但同规格/共享规格骨架仍在。需要合并真正相同的变体，或继续写 SKU 独有段。
+2. **商品页中位 441 词**，离 450 目标还差 9 词；不宜再用通用句子补，应该每个 SKU 补一条真实适配/替代判断。
+3. **真实外链仍 1 条**；证据分保持 10/100。
+4. **8 个 hub 仍低于 800 词目标**：technology 300、market 319、compare 325、clusters 370、lithium 379、root 402、tools 425、procurement 420。它们现在有决策入口，但仍不是深度 hub。
+5. **联系页仍为 placeholder**；完整地址、注册号、电话仍需业主输入。
+6. **独立立场约 25 页**；19 页仍是同一句模板。
+7. `llms.txt` 现在同时列 HTML 和 Markdown（435 个唯一站内 URL），这一项已从缺口变成正常。
