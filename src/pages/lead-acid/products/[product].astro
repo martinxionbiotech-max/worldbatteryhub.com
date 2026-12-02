@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import productsData from '../../../data/products.json';
 import { productNotes } from '../../../data/product-notes';
+import { productExtraNotes } from '../../../data/product-extra-notes';
 
 export function getStaticPaths() {
   return productsData.products.map((p) => ({ params: { product: p.id } }));
@@ -39,8 +40,34 @@ const cleanDescription = (description || '').replace(/🔗[\s\S]*$/, '').replace
 const capacityPart = capacity_ah ? ` with ${capacity_ah} Ah` : '';
 const ccaPart = cca ? ` and ${cca} A CCA` : '';
 const article = /^[AEIOU]/i.test(catName) ? 'an' : 'a';
-const seoDescription = `${p.name} is ${article} ${catName} battery${capacityPart}${ccaPart}; designed for ${applications}, confirm group, terminal layout and test standard before ordering, and request a bulk quote with the current source date.`;
+const appShort = applications.split(',')[0].trim();
+const descCandidates = [
+  `${p.name} is ${article} ${catName} battery${capacityPart}${ccaPart} for ${applications}. Confirm fitment before ordering.`,
+  `${p.name} is ${article} ${catName} battery${capacityPart}${ccaPart} for ${appShort}. Confirm fitment before ordering.`,
+  `${p.name} is ${article} ${catName} battery${capacityPart}${ccaPart}. Confirm fitment before ordering.`,
+];
+const descSuffixes = [
+  ' Verify fit.',
+  ' Verify first.',
+  ' Verify the fitment.',
+  ' Confirm group and terminal layout.',
+  ' Check the source date.',
+];
+const baseDescription = descCandidates.find((d) => d.length <= 155) || descCandidates[0];
+let seoDescription = baseDescription;
+if (baseDescription.length < 140) {
+  const suffix = descSuffixes.find((candidate) => {
+    const n = baseDescription.length + candidate.length;
+    return n >= 140 && n <= 155;
+  });
+  seoDescription = suffix ? baseDescription + suffix : baseDescription + ' Verify fit.';
+}
+const dimensionsText = dimensions_mm ? `${dimensions_mm} mm` : 'not stated on this listing';
+const capacityText = capacity_ah ? `${capacity_ah} Ah` : 'not stated';
+const ccaText = cca ? `${cca} A${cca_basis ? ` (${cca_basis})` : ''}` : 'not stated';
+const specContext = `The published case is ${dimensionsText}${dimensions_basis ? ` (${dimensions_basis})` : ''}; capacity is ${capacityText} and CCA is ${ccaText}. Dimensions decide whether the battery physically fits the tray, while Ah and CCA describe reserve and cranking performance under the stated test conditions. Confirm the original group, terminal layout, hold-down and test standard before treating this table as a fitment guarantee.`;
 const note = productNotes[p.id] || '';
+const extraNote = productExtraNotes[p.id] || '';
 productJsonLd.description = seoDescription;
 
 const knowLinks = {
@@ -100,6 +127,9 @@ const related = productsData.products.filter((x) => x.category === category && x
         </tbody>
       </table>
 
+      <h2>Reading the specification</h2>
+      <p>{specContext}</p>
+
       <h2>What this battery does</h2>
       <p>{cleanDescription}</p>
 
@@ -107,6 +137,7 @@ const related = productsData.products.filter((x) => x.category === category && x
         <section>
           <h2>Fitment and substitution</h2>
           <p>{note}</p>
+          {extraNote && <p>{extraNote}</p>}
         </section>
       )}
 

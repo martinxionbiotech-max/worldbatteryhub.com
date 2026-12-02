@@ -142,7 +142,7 @@ time (Plan A). AI crawlers can fetch any page as clean Markdown without HTML chr
 
 ## Pages
 
-${pages.map((p) => `- [${p.title}](${BASE}/llms/${p.md})`).join('\n')}
+${pages.map((p) => `- [${p.title}](${p.url}) — [Markdown](${BASE}/llms/${p.md})`).join('\n')}
 
 ## Full content
 
