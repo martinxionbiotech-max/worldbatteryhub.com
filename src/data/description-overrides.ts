@@ -1,0 +1,31 @@
+// Short editorial descriptions that need a complete, page-specific sentence.
+// Keep each entry close to 140–155 characters; BaseLayout still applies the
+// final hard limit. Do not add a shared "For..." suffix here.
+export const descriptionOverrides: Record<string, string> = {
+  '/disclaimer/': 'World Battery Hub publishes battery information for general reference only; it is not engineering, purchasing, legal, or safety advice, and figures require verification.',
+  '/accessibility/': 'World Battery Hub works toward WCAG 2.1 Level AA; this page documents known limitations, reporting paths, and the accessibility work still in progress.',
+  '/basics/': 'A beginner\'s learning path through batteries: what they are, volts and amps, capacity, chemistries, charging, and safety, with six lessons from zero.',
+  '/technology/': 'Battery technology explained: electrochemistry, units, plate design, construction, and the failure modes that decide lead-acid and lithium performance.',
+  '/technology/series-vs-parallel/': 'Series wiring adds voltage (two 12V batteries make 24V), while parallel wiring adds capacity (two 100Ah batteries make 200Ah), so the choice changes both.',
+  '/basics/battery-chemistry-basics/': 'The two battery chemistries in one lesson: lead-acid versus lithium, energy, cost, usable depth, safety, and why lead-acid still owns starting.',
+  '/basics/battery-transport-regulations/': 'Batteries are dangerous goods, and shipping them is governed by UN tests, classes, packaging rules, and the paperwork that travels with the consignment.',
+  '/compare/agm-vs-efb-vs-flooded-tco/': 'The sticker price ranks flooded cheapest and AGM dearest, but total cost of ownership over the battery service life can invert that order; check the full comparison.',
+  '/lithium/12v-car-battery/': '12V lithium (LiFePO4) starter batteries are lighter and longer-lived than AGM, but expensive and cold-cranking limited for the right use case.',
+  '/lithium/soc-vs-soh/': 'State of charge (SOC) and state of health (SOH) measure different things: SOC is current fill, SOH is remaining capacity, and a pack can show 100% SOC at only 80% SOH.',
+  '/lithium/swollen-battery/': 'A swollen lithium battery is gas build-up from electrolyte decomposition, typically from overcharge, heat, age, or a cell defect, and it should be taken out of service.',
+  '/lead-acid/forklift-battery/': 'Forklift batteries are deep-cycle motive-power batteries, deep-discharged daily and recharged nightly, and sized for shift length rather than cranking.',
+  '/lead-acid/battery-maintainer-vs-charger/': 'A charger delivers a charging cycle; a maintainer holds an idle battery at full charge indefinitely, which is a different job and a different device.',
+  '/lead-acid/how-long-does-a-car-battery-last/': 'A car battery typically lasts three to five years, but heat, short trips, and sitting discharged can shorten that service life substantially.',
+  '/lead-acid/self-discharge/': 'Every battery loses charge while idle, a few percent per month for lead-acid and faster in heat, so storage temperature and state of charge matter.',
+  '/lead-acid/battery-terminal-types/': 'Battery terminals come in four main families, SAE post, JIS taper, stud/bolt, and side terminal, and the wrong family will not connect safely.',
+  '/lead-acid/group-31-battery/': 'Group 31 is the workhorse heavy-duty 12V group, about 330 × 173 × 240 mm, ~100 Ah and ~900 CCA under SAE J537, with stud terminals; check the hold-down.',
+  '/lead-acid/8d-battery/': 'The 8D is one of the largest common lead-acid groups, about 527 × 283 × 250 mm, ~200+ Ah and ~1400+ CCA under SAE J537; confirm fit and handling first.',
+  '/lead-acid/sulfation/': 'Sulfation is the hardening of lead sulfate crystals on lead-acid plates after chronic undercharging; the fix depends on whether the sulfate is still reversible.',
+  '/lead-acid/battery-water/': 'Flooded lead-acid batteries need periodic watering with distilled water, never acid or tap water; check the level after charging, not before.',
+  '/procurement/moq-payment-incoterms-battery-imports/': 'MOQ, payment terms, and Incoterms decide the real cost and risk of a battery import long before the unit price does; read the buyer guide first.',
+  '/procurement/testing-equipment-distributors/': 'A distributor does not need a laboratory, but it needs a conductance tester, a load tester, and a decision rule for the tests it cannot perform in-house.',
+  '/procurement/quality-control-shipment-inspection/': 'Quality control for battery imports happens at three gates: incoming materials, pre-shipment inspection, and arrival testing, not one final inspection.',
+  '/procurement/spec-comparison-jis-din-bci-buyers/': 'JIS, DIN/EN, and BCI name the same lead-acid battery in different ways; match the group and test standard before comparing capacities and ordering.',
+  '/standards/iec-62660-vs-62133/': 'IEC 62660 and IEC 62133 are the two lithium-ion cell standards most often confused: 62660 governs EV propulsion cells, while 62133 covers portable cells.',
+  '/standards/sae-j537/': 'SAE J537 defines how North American 12V starter batteries are rated: CCA at −18°C for 30 seconds to ≥7.2V, plus CA and HCA tests; verify the test basis.',
+};

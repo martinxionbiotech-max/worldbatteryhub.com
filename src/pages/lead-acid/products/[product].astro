@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import productsData from '../../../data/products.json';
+import { productNotes } from '../../../data/product-notes';
 
 export function getStaticPaths() {
   return productsData.products.map((p) => ({ params: { product: p.id } }));
@@ -8,7 +9,7 @@ export function getStaticPaths() {
 
 const { product } = Astro.params;
 const p = productsData.products.find((x) => x.id === product);
-const title = `${p.name} — Powsea OEM Battery | World Battery Hub`;
+const title = p.name;
 
 const productProps = [
   { '@type': 'PropertyValue', name: 'Voltage', value: 12, unitText: 'V' },
@@ -20,9 +21,6 @@ if (p.chemistry) productProps.push({ '@type': 'PropertyValue', name: 'Battery Te
 productProps.push({ '@type': 'PropertyValue', name: 'Sales Model', value: 'B2B / OEM / Wholesale' });
 productProps.push({ '@type': 'PropertyValue', name: 'Pricing Model', value: 'Request for Quote' });
 
-const capNum = parseFloat(p.capacity_ah) || 60;
-const priceUsd = Math.min(150, Math.max(30, Math.round(30 + capNum * 0.6)));
-
 const productJsonLd = {
   '@type': 'Product',
   '@id': `https://worldbatteryhub.com/lead-acid/products/${p.id}/#product`,
@@ -33,20 +31,18 @@ const productJsonLd = {
   manufacturer: { '@type': 'Organization', name: 'Powsea' },
   category: productsData.categories[p.category] ? productsData.categories[p.category][0] : p.category,
   additionalProperty: productProps,
-  offers: {
-    '@type': 'Offer',
-    url: `https://worldbatteryhub.com/lead-acid/products/${p.id}/`,
-    priceCurrency: 'USD',
-    price: priceUsd,
-    priceValidUntil: '2027-12-31',
-    availability: 'https://schema.org/InStock',
-    itemCondition: 'https://schema.org/NewCondition',
-    seller: { '@type': 'Organization', name: 'World Battery Hub' },
-  },
 };
 
 const { category, capacity_ah, capacity_basis, cca, cca_basis, dimensions_mm, dimensions_basis, chemistry, applications, equivalents, knowledge, description, source, brand_note, source_type, source_date, last_verified, verification_status } = p;
 const catName = productsData.categories[category] ? productsData.categories[category][0] : category;
+const cleanDescription = (description || '').replace(/🔗[\s\S]*$/, '').replace(/\s+/g, ' ').trim();
+const capacityPart = capacity_ah ? ` with ${capacity_ah} Ah` : '';
+const ccaPart = cca ? ` and ${cca} A CCA` : '';
+const article = /^[AEIOU]/i.test(catName) ? 'an' : 'a';
+const seoDescription = `${p.name} is ${article} ${catName} battery${capacityPart}${ccaPart}; designed for ${applications}, confirm group, terminal layout and test standard before ordering, and request a bulk quote with the current source date.`;
+const note = productNotes[p.id] || '';
+productJsonLd.description = seoDescription;
+
 const knowLinks = {
   'group-sizes': { href: '/lead-acid/battery-group-sizes/', label: 'Battery group sizes explained' },
   'cca': { href: '/lead-acid/cca/what-is-cca/', label: 'What CCA means' },
@@ -60,23 +56,15 @@ const knowLinks = {
   'oem': { href: '/lead-acid/sli-battery/', label: 'SLI batteries' },
   'truck-battery': { href: '/lead-acid/truck-battery/', label: 'Truck batteries' },
 };
-const faqLd = {
-  '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: `Is ${p.name} for human use?`, acceptedAnswer: { '@type': 'Answer', text: 'No. It is supplied for laboratory research only, not for human or veterinary use.' } },
-    { '@type': 'Question', name: 'What documentation ships with the order?', acceptedAnswer: { '@type': 'Answer', text: 'A batch-specific COA with HPLC chromatogram and method, MS confirmation, MSDS and storage instructions.' } },
-    { '@type': 'Question', name: 'Can I order a sample before a bulk order?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, for qualified business buyers. The sample ships with its own batch COA.' } },
-  ],
-};
 const related = productsData.products.filter((x) => x.category === category && x.id !== p.id).slice(0, 4);
 ---
 
 <BaseLayout
   title={title}
-  description={description}
+  description={seoDescription}
   canonical={`/lead-acid/products/${p.id}/`}
   ogType="article"
-  jsonLd={[productJsonLd, faqLd]}
+  jsonLd={[productJsonLd]}
   author="World Battery Hub"
   dateModified="2026-09-17"
 >
@@ -84,7 +72,6 @@ const related = productsData.products.filter((x) => x.category === category && x
     <div class="container">
       <p class="byline">Commercial Section · Powsea OEM · Last reviewed 2026-09-17</p>
       <h1>{p.name}</h1>
-      <p style="font-size:1.05rem;margin:4px 0 12px;"><strong>Indicative price: {priceUsd} USD</strong> per unit · OEM/wholesale tiers on request</p>
       <p class="lead">
         Powsea OEM battery, category {catName}. Bulk supply and private labelling from the manufacturer —
         specifications below as published on the source site.
@@ -97,7 +84,7 @@ const related = productsData.products.filter((x) => x.category === category && x
       )}
 
       <div class="takeaways">
-        <strong>Direct answer:</strong> {description}
+        <strong>Direct answer:</strong> {cleanDescription}
       </div>
 
       <h2>Key specifications</h2>
@@ -114,7 +101,14 @@ const related = productsData.products.filter((x) => x.category === category && x
       </table>
 
       <h2>What this battery does</h2>
-      <p>{description}</p>
+      <p>{cleanDescription}</p>
+
+      {note && (
+        <section>
+          <h2>Fitment and substitution</h2>
+          <p>{note}</p>
+        </section>
+      )}
 
       {equivalents.length > 0 && (
         <>
@@ -157,19 +151,6 @@ const related = productsData.products.filter((x) => x.category === category && x
         })}
       </ul>
 
-      <h2>Our Read</h2>
-      <div class="takeaways">
-        <p>
-          <strong>My read:</strong> This page presents the product as the manufacturer publishes it — the
-          commercial section's role is structured access and honest context, not promotion. Where a value is
-          missing, it is marked "per manufacturer quotation" rather than guessed.</p>
-        <p>
-          <strong>Why:</strong> B2B battery sourcing lives and dies on spec accuracy. A catalogue that invents
-          numbers is worse than one that admits a gap, so this section states its sources and its omissions
-          side by side.</p>
-        <p class="muted"><em>Editorial note — commercial section; specifications are the supplier's published values, not independently verified.</em></p>
-      </div>
-
       {related.length > 0 && (
         <>
           <h2>Related products</h2>
@@ -186,12 +167,5 @@ const related = productsData.products.filter((x) => x.category === category && x
         <a href="/lead-acid/products/">All products</a> · <a href="/lead-acid/">Lead-acid knowledge</a> · Last reviewed: 2026-09-17
       </p>
     </div>
-        <h2>Frequently asked questions</h2>
-      <h3>Is this product for human use?</h3>
-      <p>No. It is supplied for laboratory research only, not for human or veterinary use, diagnosis, treatment or cosmetic application.</p>
-      <h3>What documentation ships with the order?</h3>
-      <p>A batch-specific COA with HPLC chromatogram and method, MS confirmation, MSDS and storage instructions.</p>
-      <h3>Can I order a sample before a bulk order?</h3>
-      <p>Yes, for qualified business buyers. The sample ships with its own batch COA.</p>
 </section>
 </BaseLayout>
