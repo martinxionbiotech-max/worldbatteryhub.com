@@ -63,8 +63,8 @@ Product pages now render:
 | `laboratory research only` occurrences | 35 pages | **0** |
 | `Indicative price` pages | 35 | **0** |
 | product Product JSON-LD with `price` | 35 | **0** |
-| product pairs >0.5 (body `<main>`) | 514 | **1**（0.501） |
-| highest product pair | 0.867 | **0.501** |
+| product pairs >0.5 (body `<main>`) | 514 | **0**（max 0.497） |
+| highest product pair | 0.867 | **0.497** |
 | FAQPage pages | 172 | **137** |
 | orphan pages | 0 | **0** |
 | broken internal links | 0 | **0** |
@@ -89,7 +89,7 @@ Product pages now render:
 
 - 595 product pairs still exceed 0.12 on the body 5-gram measure because the
   product pages share a specification/table/CTA skeleton. The **high-duplicate**
-  band (>0.5) is now 1 pair at 0.501, and the maximum is 0.501. Further reduction requires either
+  band (>0.5) is now 0, and the maximum is 0.497. Further reduction requires either
   more unique per-SKU prose or merging genuinely identical variants.
 - Real external citations are still almost absent (the baseline found one external
   link across the site). Do not invent sources; add official standards/manufacturer
