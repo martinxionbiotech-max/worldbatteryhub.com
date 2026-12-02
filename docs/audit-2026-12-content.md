@@ -349,3 +349,139 @@ python3 ~/.hermes/skills/devops/static-site-content-audit/scripts/site-audit.py 
 - `src/pages/lead-acid/products/[product].astro` — 商品模板与价格公式
 - `src/data/products.json` — 35 个 SKU 数据
 - `src/layouts/BaseLayout.astro` — 标题/描述/Organization/Breadcrumb 逻辑
+
+---
+
+# Round 2 — 2026-12-02 修复后回查
+
+**构建对象：** 同一仓库当前 `dist`，`npm run build` 成功；HTML 217 页。  
+**审计方式：** 重新运行 `site-audit.py` + `<main>` 正文 5-gram + 外部链接 host 去重 + 商品页 FAQ/价格/深度复核。  
+**结论：** 内容镜头从 **43.3 → 51.1**，但**深度分因商品页删掉错误 FAQ 后变短而下降**。这不是“全站修完”，是“错误信息已止血、元数据已归零、商品目录仍需加厚”。
+
+## R2.1 修复后分数
+
+| 维度 | 权重 | Round 1 | Round 2 | 加权分 | 变化 |
+|---|---:|---:|---:|---:|---:|
+| 准确性 | 25% | 35 | **58** | 14.50 | +23 |
+| 内容深度 | 20% | 40 | **30** | 6.00 | **-10** |
+| 原创性 | 15% | 20 | **42** | 6.30 | +22 |
+| 读者价值 | 15% | 60 | **65** | 9.75 | +5 |
+| 结构与内链 | 10% | 95 | **95** | 9.50 | 0 |
+| 证据 | 10% | 10 | **10** | 1.00 | 0 |
+| 覆盖 | 5% | 80 | **80** | 4.00 | 0 |
+
+**Round 2 内容分：51.05 → 51.1 / 100。**
+
+准确性提高到 58 的原因：35 个商品页的实验室 FAQ、公式价格和虚假库存已删除；保留的是商品规格、来源表和可确认的适配说明。没有给到更高分，是因为外部引用仍几乎为零，商品页的供应商声明仍未逐条核验。
+
+深度从 40 降到 30 的原因：商品页删除错误 FAQ 和重复 `Our Read` 后，正文中位从约 480 降到 **347 词**，33/35 个商品页低于 400 词。**删除错误内容是正确的，但商品页现在需要补回有依据的、SKU 独有的内容，而不是恢复旧 FAQ。**
+
+## R2.2 已确认修复
+
+- `laboratory research only` / `HPLC chromatogram` / `for human use`：**35 页 → 0 页**
+- 商品页 `Indicative price`：**35 → 0**
+- 商品 Product JSON-LD 中的 `price` / `InStock`：**35 → 0**
+- 商品页 FAQPage：**35 → 0**；全站 FAQPage **172 → 137**
+- title >60：**177 → 0**
+- title <30：**2 → 0**
+- description 不在 140–155：**111 → 0**
+- 商品页正文最高相似度：**0.867 → 0.501**
+- 商品页 >0.5 对：**514 → 1**（一对 0.501，仍未完全清掉）
+- 断链 / 孤儿页 / H1 异常 / noindex：**0 / 0 / 0 / 0**
+
+## R2.3 回查发现的剩余问题
+
+### A. 商品页变薄
+
+- 商品正文：min **306** / median **347** / max **449** 词
+- 33/35 个商品页 <400 词
+- 全站 <400 词页面：**47 页**（33 个商品页 + 14 个 hub/入口页）
+- 这说明“删掉错误 FAQ”不能替代“补真实商品内容”。下一轮应逐 SKU 加 100–150 词，围绕适配、端子、CCA 测试条件、替代限制、包装与质保确认，不再写通用 FAQ。
+
+### B. 商品重复仍未归零
+
+- 全站正文 >0.12：**596 对**
+- 其中商品页 × 商品页：**595 对**
+- 商品页 >0.5：**1 对**（0.501）
+- 商品页最高：**0.501**
+- 最高仍集中在同组变体（例如 `55B24L` / `55B24L MF`、`70 EFB` / `EFB-65`、`DIN66` / `DIN88`）。
+
+结论：高重复已从 514 对降到 1 对，但 595 对仍在 0.12 以上，模板骨架仍占主导。下一步应按“同规格变体合并”与“不同 SKU 写独有段”分开处理，不能继续只加通用句子。
+
+### C. 标题虽然 0 越界，但 42 个源标题是被截断的
+
+当前 title 输出全部 ≤60，原因是 Layout 在 60 字符处按词边界截断。**42 个原始标题本身超过 60 字符**，被截断后可能丢失后半句信息。下一轮应改源标题，不要长期依赖截断。
+
+建议：
+
+- 保留 `BaseLayout` 的 60 字符硬上限
+- 为 42 个页面提供 `shortTitle` 字段或直接改源标题
+- 不允许用 `…` 掩盖长标题
+
+### D. 外部证据仍然为 1 条
+
+- 全站真实站外链接：**1 条**
+- 去重域名：**1 个**（`creativecommons.org`）
+- `site-audit` 报 217/217 页有 external links，是把子域/自身链接算入了；按 host 排除 `worldbatteryhub.com` 及其子域后仍是 1 条。
+
+证据分保持 10/100。不要用“全站有外链”的脚本口径掩盖这个事实。
+
+### E. 内容深度的入口页仍未修
+
+- `/technology/` 217 词
+- `/market/` 236 词
+- `/compare/` 251 词
+- `/clusters/` 301 词
+- `/lithium/` 325 词
+- `/` 327 词
+- `/tools/` 346 词
+- `/procurement/` 348 词
+
+这 8 个入口页应优先补决策路径，而不是给 217 页统一灌到 1,800 词。
+
+### F. 信任与立场未变化
+
+- `/contact/` 三个邮箱仍是 placeholder
+- 完整地址、注册号、电话仍不可公开核验
+- 43 页命中立场正则，其中 19 页是同一句 `My view as an editor...`；独立立场约 25 页
+- procurement / standards / testing / market 仍缺少编辑立场
+
+### G. AIO 口径仍不完整
+
+- `llms.txt` 218 个 URL 全是 `.md` 侧车 + `llms-full.txt`，没有 217 个 canonical HTML URL
+- 如果目标是“AI 可读 markdown”，这是可接受的；如果目标是“HTML 全量索引”，覆盖率为 0
+- 必须在文件头明确口径，不要两种口径混报
+
+## R2.4 下一轮修复顺序
+
+1. **商品页加厚（P0）**：35 个 SKU 各补 100–150 词独有内容；目标是商品中位 ≥450 词，同时保持 >0.5 重复对为 0。
+2. **商品变体合并（P0/P1）**：同规格、同端子的变体合并；不同的 DIN/JIS/BCI 组别保留独立页。
+3. **42 个源标题重写（P1）**：不要依赖 60 字符截断。
+4. **外部引用（P1）**：先做 30–50 个高价值页，只挂可核验来源。
+5. **8 个 hub 加厚（P2）**：目标 800–1,200 词。
+6. **联系页/主体披露（P1，需业主输入）**：占位邮箱必须替换或删除。
+7. **立场块（P2）**：补 procurement / standards / testing / market，每篇 60–90 词。
+8. **AIO 口径（P2）**：确定 markdown-first 或 HTML-first。
+
+## R2.5 复现
+
+```bash
+cd /home/ubuntu/work/worldbatteryhub.com
+npm run build
+python3 ~/.hermes/skills/devops/static-site-content-audit/scripts/site-audit.py dist
+```
+
+当前验收结果：
+
+```text
+html pages: 217
+title out of range: 0
+description out of range: 0
+h1 != 1: 0
+noindex: 0
+orphan pages: 0
+broken internal links: 0
+product body words: 306 / 347 / 449 (min / median / max)
+product pairs >0.5: 1
+real external links: 1
+```
