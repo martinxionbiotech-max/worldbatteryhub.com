@@ -664,3 +664,74 @@ This is a real improvement from 217–363, but still below the 800-word hub targ
 3. Real external citations remain the weakest dimension: one link across 217 pages. Add only verifiable sources.
 4. `/contact/` placeholder addresses and operator registration/address/phone remain owner inputs.
 5. Independent editorial stance remains concentrated in lead-acid; 19 pages still share the same template line.
+
+---
+
+# Round 6 — 800-word hubs and product-pair triage
+
+**Date:** 2026-12-02  
+**Changes:** hub depth pass extended; product-pair set re-checked against SKU identity.
+
+## R6.1 最新结果
+
+| 维度 | 权重 | R5 | R6 | 加权分 |
+|---|---:|---:|---:|---:|
+| 准确性 | 25% | 60 | **60** | 15.00 |
+| 内容深度 | 20% | 40 | **45** | 9.00 |
+| 原创性 | 15% | 52 | **52** | 7.80 |
+| 读者价值 | 15% | 65 | **65** | 9.75 |
+| 结构与内链 | 10% | 95 | **95** | 9.50 |
+| 证据 | 10% | 10 | **10** | 1.00 |
+| 覆盖 | 5% | 80 | **80** | 4.00 |
+
+**R6 内容分：56.05 → 56.1 / 100。**
+
+## R6.2 Hubs
+
+All eight hub pages are now above 800 rendered words:
+
+- `/` **883**
+- `/technology/` **852**
+- `/market/` **815**
+- `/compare/` **800**
+- `/clusters/` **862**
+- `/lithium/` **867**
+- `/tools/` **866**
+- `/procurement/` **863**
+
+The live `/market/` page was checked after deployment and returned the 815-word version.
+
+## R6.3 Product pairs: what the 595 means
+
+The latest body `<main>` 5-gram check:
+
+- 35 product pages
+- 595 product × product pairs above 0.12
+- **0 pairs above 0.5**
+- maximum **0.459**
+- 350 pairs above 0.3
+- all 35 products have unique names, capacities, CCA or application data
+
+The remaining overlap is the shared product-page skeleton: specification labels, source block, CTA and the comparison structure. It is not a set of 595 duplicate SKUs. Merging all of them would delete distinct commercial pages, not remove duplicate products.
+
+**Decision:** do not force the 595 metric to zero. Only merge genuinely identical variants; keep distinct group sizes, terminal layouts, chemistries and applications as separate pages. The high-duplicate band (>0.5) is already zero, which is the actionable threshold for a data-driven catalogue.
+
+If a lower template floor is required later, rewrite the product template to use category-specific spec prose rather than the same label/CTA skeleton; that is a template change, not 595 page deletions.
+
+## R6.4 Current constraints
+
+- Product body words: **405 / 441 / 548** (min / median / max)
+- Product pages <400: **0**
+- Product pages >0.5: **0**
+- Product pages >0.12: **595** (template floor; see above)
+- Real external links: **1**
+- Title/description out of range: **0 / 0**
+- Orphan / broken: **0 / 0**
+- H1 / canonical / noindex: **0 / 0 / 0**
+
+## R6.5 Remaining work that is not a page-count problem
+
+1. Add verifiable external citations to editorial pages; one external link is still the weakest signal.
+2. Replace `/contact/` placeholders and publish or provide a verification path for the operator's legal details.
+3. Add independent editorial stance outside lead-acid; 19 pages still share the same template line.
+4. If the business wants fewer product URLs, first identify genuinely identical variants and 301 them; do not merge different groups, terminal layouts or chemistries.
