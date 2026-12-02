@@ -1,0 +1,7 @@
+---
+import { hubDepthBlocks } from '../data/hub-depth';
+
+const block = hubDepthBlocks[Astro.url.pathname] || '';
+---
+
+{block && <div set:html={block}></div>}

@@ -1,4 +1,5 @@
 ---
+import HubDepth from '../../components/HubDepth.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const title = 'Battery Procurement Guides';
@@ -74,16 +75,8 @@ const collectionJsonLd = {
         the <a href="/lead-acid/products/">product catalogue</a>.
       </p>
 
-      <h2>The four procurement gates</h2>
-      <p>
-        Run every battery purchase through four gates. First, specification: datasheet, test standard and
-        physical fit. Second, commercial: quantity, payment, Incoterms and warranty. Third, manufacturing:
-        factory evidence, process control and traceability. Fourth, shipment: inspection, dangerous-goods
-        paperwork and arrival checks. A quotation that looks cheap but skips one gate is not a lower price;
-        it is an unpriced risk. Use the guides below in that order.
-      </p>
-
       <p class="muted">Last reviewed: 2026-09-25</p>
+      <HubDepth />
     </div>
   </section>
 </BaseLayout>
