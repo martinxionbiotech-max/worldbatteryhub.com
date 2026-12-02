@@ -485,3 +485,69 @@ product body words: 306 / 347 / 449 (min / median / max)
 product pairs >0.5: 1
 real external links: 1
 ```
+
+---
+
+# Round 3 — 商品页加厚后回查
+
+**日期：** 2026-12-02  
+**变更：** 商品页增加 `Reading the specification` 段落、14 个 SKU 的额外适配说明；`llms.txt` 同时列 HTML 与 Markdown。  
+**构建：** 217 个 HTML；本地 `_astro` 与线上一致。
+
+## R3.1 最新分数
+
+| 维度 | 权重 | R2 | R3 | 加权分 |
+|---|---:|---:|---:|---:|
+| 准确性 | 25% | 58 | **60** | 15.00 |
+| 内容深度 | 20% | 30 | **36** | 7.20 |
+| 原创性 | 15% | 42 | **50** | 7.50 |
+| 读者价值 | 15% | 65 | **65** | 9.75 |
+| 结构与内链 | 10% | 95 | **95** | 9.50 |
+| 证据 | 10% | 10 | **10** | 1.00 |
+| 覆盖 | 5% | 80 | **80** | 4.00 |
+
+**R3 内容分：54.0 / 100。**
+
+分数变化的原因：
+
+- 商品页正文从 min/median/max **306 / 347 / 449** 提升到 **404 / 422 / 548**
+- 35/35 商品页现在都 ≥400 词（R2 是 33/35 <400）
+- 商品页 >0.5 重复对：**0**；最高 **0.497**
+- 商品页正确描述：217/217 在 140–155；商品页无 `<140`（R2 的商品描述残句已修）
+- `llms.txt`：435 个唯一站内 URL（217 HTML + 217 Markdown + llms-full）
+
+## R3.2 当前实测
+
+```text
+html pages: 217
+title >60: 0
+title <30: 0
+description outside 140–155: 0
+description <140: 0
+product body words: 404 / 422 / 548 (min / median / max)
+product pairs >0.5: 0
+product maximum: 0.497
+real external links: 1
+orphan pages: 0
+broken internal links: 0
+H1 != 1: 0
+noindex: 0
+```
+
+## R3.3 仍未完成
+
+1. **42 个源标题仍是被 Layout 截到 60 字符**；输出合规不等于源标题完整。需要逐页改写或加 `shortTitle`。
+2. **595 对商品页仍 >0.12**（虽然 >0.5 已为 0）；同规格变体和共享规格骨架仍在。
+3. **真实外链仍只有 1 条**；证据分仍是 10/100。
+4. **联系页仍是 placeholder**；法定地址、注册号、电话仍未公开核验。
+5. **8 个入口 hub 仍偏薄**：technology 217、market 236、compare 251、clusters 328、lithium 325、root 363、tools 346、procurement 348 词。
+6. **立场分布仍窄**：43 页命中，19 页是同一句模板；独立立场约 25 页。
+7. **商品页 404–548 词**虽然全部过 400，但离 450 中位目标还差一点；若继续加厚，优先补 SKU 的适配/替代限制，不要再写通用 FAQ。
+
+## R3.4 复现
+
+```bash
+cd /home/ubuntu/work/worldbatteryhub.com
+npm run build
+python3 ~/.hermes/skills/devops/static-site-content-audit/scripts/site-audit.py dist
+```
