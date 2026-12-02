@@ -17,7 +17,7 @@
 
 | 维度 | 权重 | 得分 | 加权分 | 核心证据 |
 |---|---:|---:|---:|---|
-| 准确性 | 25% | 35 | 8.75 | 35 个商品页共用一段来自多肽/实验室产品的 FAQ；“laboratory research only”“HPLC chromatogram”“COA”与车用铅酸电池不符；价格由公式生成，不是供应商报价 |
+| 准确性 | 25% | 35 | 8.75 | 35 个商品页共用一段实验室/试剂类模板 FAQ；“laboratory research only”“HPLC chromatogram”“COA”与车用铅酸电池不符；站点本身没有 peptide 内容，模板来源无法证明；价格由公式生成，不是供应商报价 |
 | 内容深度 | 20% | 40 | 8.00 | 正文中位 629–666 词；14 页 <400 词，70 页 400–599 词；仅 1 页 >1,500 词 |
 | 原创性 | 15% | 20 | 3.00 | 35 个商品页全部落在同一个 5-gram 重复簇；595 对商品页 >0.12，514 对 >0.5；编辑内容仅 1 对轻微重合 |
 | 读者价值 | 15% | 60 | 9.00 | 编辑页写得清楚、直接回答、表格多；但 177 个标题超 60 字符，商品模板和占位联系方式削弱可信度 |
@@ -41,7 +41,7 @@
 - `No. It is supplied for laboratory research only, not for human or veterinary use...`
 - `A batch-specific COA with HPLC chromatogram and method, MS confirmation, MSDS...`
 
-这是多肽/实验室试剂的模板，不是汽车铅酸电池的 FAQ。它同时出现在可见正文和 `FAQPage` JSON-LD 中，等于把错误内容主动送给搜索引擎和 AI。
+这是实验室/试剂类模板残留，不是汽车铅酸电池的 FAQ。站点正文没有 peptide 内容，不能据此判断模板来自哪个站；能确认的是这 35 页的 FAQ 与产品不匹配。它同时出现在可见正文和 `FAQPage` JSON-LD 中，等于把错误内容主动送给搜索引擎和 AI。
 
 实测：
 
