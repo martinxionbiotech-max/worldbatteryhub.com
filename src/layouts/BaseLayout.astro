@@ -1,6 +1,7 @@
 ---
 import type { Props } from './types';
 import { descriptionOverrides } from '../data/description-overrides';
+import { titleOverrides } from '../data/title-overrides';
 
 const { title, description, canonical, ogType = 'website', jsonLd = [], author, dateModified } = Astro.props;
 
@@ -83,9 +84,10 @@ const fitTitle = (value: string) => {
   const cut = Math.max(slice.lastIndexOf(' '), slice.lastIndexOf('—'), slice.lastIndexOf(':'));
   return slice.slice(0, cut > 30 ? cut : 60).replace(/[\s—–:;,\-]+$/, '');
 };
-const titleWithBrand = title.includes(BRAND)
-  ? title
-  : (title.length + TITLE_SUFFIX.length <= 60 ? `${title}${TITLE_SUFFIX}` : title);
+const sourceTitle = titleOverrides[Astro.url.pathname] || title;
+const titleWithBrand = sourceTitle.includes(BRAND)
+  ? sourceTitle
+  : (sourceTitle.length + TITLE_SUFFIX.length <= 60 ? `${sourceTitle}${TITLE_SUFFIX}` : sourceTitle);
 const fullTitle = fitTitle(titleWithBrand);
 const fitDescription = (value: string) => {
   if (value.length <= 155) return value;
