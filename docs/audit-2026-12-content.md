@@ -609,3 +609,58 @@ Hub word counts after adding decision-entry blocks:
 5. **联系页仍为 placeholder**；完整地址、注册号、电话仍需业主输入。
 6. **独立立场约 25 页**；19 页仍是同一句模板。
 7. `llms.txt` 现在同时列 HTML 和 Markdown（435 个唯一站内 URL），这一项已从缺口变成正常。
+
+---
+
+# Round 5 — hub navigation depth pass
+
+**Date:** 2026-12-02  
+**Change:** added decision-entry blocks to the eight hub pages; no new product or performance claims.  
+**Live check:** `/market/` contains “Four labels before a number”; property deployed.
+
+## R5.1 最新结果
+
+| 维度 | 权重 | R4 | R5 | 加权分 |
+|---|---:|---:|---:|---:|
+| 准确性 | 25% | 60 | **60** | 15.00 |
+| 内容深度 | 20% | 37 | **40** | 8.00 |
+| 原创性 | 15% | 52 | **52** | 7.80 |
+| 读者价值 | 15% | 65 | **65** | 9.75 |
+| 结构与内链 | 10% | 95 | **95** | 9.50 |
+| 证据 | 10% | 10 | **10** | 1.00 |
+| 覆盖 | 5% | 80 | **80** | 4.00 |
+
+**R5 内容分：55.05 → 55.1 / 100。**
+
+## R5.2 Hub depth after the pass
+
+- `/` **643**
+- `/technology/` **565**
+- `/market/` **492**
+- `/compare/` **486**
+- `/clusters/` **575**
+- `/lithium/` **630**
+- `/tools/` **659**
+- `/procurement/` **594**
+
+This is a real improvement from 217–363, but still below the 800-word hub target. The remaining gap is content depth, not navigation.
+
+## R5.3 Unchanged constraints
+
+- Product body words: **405 / 441 / 548** (min / median / max)
+- Product pages below 400 words: **0**
+- Product pairs >0.5: **0**
+- Product pairs >0.12: **595**
+- Real external links: **1**
+- HTML: **217**
+- Title/description out of range: **0 / 0**
+- Orphan pages / broken links: **0 / 0**
+- H1 / canonical / noindex: **0 / 0 / 0**
+
+## R5.4 Remaining work
+
+1. Product pairs >0.12: merge genuinely identical variants or write a unique limitation/application paragraph for each remaining SKU.
+2. Hub pages still need another **140–310 words** each to reach the 800-word target.
+3. Real external citations remain the weakest dimension: one link across 217 pages. Add only verifiable sources.
+4. `/contact/` placeholder addresses and operator registration/address/phone remain owner inputs.
+5. Independent editorial stance remains concentrated in lead-acid; 19 pages still share the same template line.
