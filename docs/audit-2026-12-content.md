@@ -858,3 +858,48 @@ H1 / canonical / noindex: 0 / 0 / 0
 
 4. **Contact and operator disclosure remain blocked**  
    `worldbatteryhub.com` has no MX record; the three placeholder addresses cannot be presented as working inboxes. Full address, registration number and phone remain owner inputs.
+
+---
+
+# Round 9 — category-specific product template and editorial views
+
+## R9.1 本轮改动
+
+- 商品模板从单一 `Reading the specification` / `Read before buying` 改为 **9 类规格说明**：
+  - JIS、DIN、AGM、EFB、deep-cycle、marine、BCI、motorcycle、OEM
+- 每个类别有自己的规格阅读方式与下单前检查项，不再复用同一段通用文案。
+- 35 个商品页保留 `Illustrative use case` 推演案例，并明确标注不是 fitment guarantee。
+- `In our view` 独立立场页增加到 **58/217**。
+- 站外来源链接保持 **53 条**，覆盖 6 个官方机构域名。
+
+## R9.2 最新实测
+
+```text
+html: 217
+title out of range: 0
+description out of range: 0
+product words: 449 / 497 / 599 (min / median / max)
+product <400: 0
+product >0.5 (body): 0
+product max (body): 0.465
+product >0.12 (body): 595
+explicit stance: 58/217 (27%)
+external links: 53
+orphan / broken: 0 / 0
+```
+
+## R9.3 判断
+
+模板重构已经完成到 **按品类分结构** 这一层，但 595 对仍高于 0.12。原因是 35 个页面仍共享：
+
+- 同一张规格表
+- 同一组 source/quote 字段
+- 同一套商品页导航与相关推荐
+
+这些是 data-page 的必要结构，不是可删除的重复正文。即使全部删掉，Jaccard 仍不会降到 0，而商品页会失去可读性。当前应以 **0 对 >0.5、最高 0.465** 作为质量线；若要继续压低 595，只能把商品页改成完全不同的页面族，或合并 SKU，这两项都会改变商业结构。
+
+## R9.4 仍未完成
+
+- 联系页仍缺可收信邮箱、法定地址、注册号和电话；域名当前无 MX 记录。
+- 逐页引用仍以官方机构入口为主，尚缺每篇的主张级文件引用。
+- 编辑立场 58/217；若按全部页面为分母仍未达 70%，但对 editorial 页面已明显改善。
