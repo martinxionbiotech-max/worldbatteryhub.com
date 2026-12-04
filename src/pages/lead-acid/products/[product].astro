@@ -4,6 +4,7 @@ import productsData from '../../../data/products.json';
 import { productNotes } from '../../../data/product-notes';
 import { productExtraNotes } from '../../../data/product-extra-notes';
 import { productScenarios } from '../../../data/product-scenarios';
+import { productCategoryNotes } from '../../../data/product-category-notes';
 
 export function getStaticPaths() {
   return productsData.products.map((p) => ({ params: { product: p.id } }));
@@ -70,6 +71,7 @@ const specContext = `The published case is ${dimensionsText}${dimensions_basis ?
 const note = productNotes[p.id] || '';
 const extraNote = productExtraNotes[p.id] || '';
 const scenario = productScenarios[p.id] || '';
+const categoryNote = productCategoryNotes[p.category] || productCategoryNotes.jis;
 productJsonLd.description = seoDescription;
 
 const knowLinks = {
@@ -129,8 +131,8 @@ const related = productsData.products.filter((x) => x.category === category && x
         </tbody>
       </table>
 
-      <h2>Reading the specification</h2>
-      <p>{specContext}</p>
+      <h2>{categoryNote.heading}</h2>
+      <p>{categoryNote.spec}</p>
 
       <h2>What this battery does</h2>
       <p>{cleanDescription}</p>
@@ -179,12 +181,12 @@ const related = productsData.products.filter((x) => x.category === category && x
         <a class="cta" href="/contact/">Request a quote &rarr;</a>
       </div>
 
-      <h2>Read before buying</h2>
-      <ul>
-        <li>Specifications are the manufacturer's published values (2026-09) and should be re-confirmed for current production runs.</li>
-        <li>CCA figures follow the standard stated with the value; values from different standards are not directly comparable (see <a href="/lead-acid/cca/cca-vs-ca/">CCA vs CA</a>).</li>
-        <li>Group size decides physical fit, not performance — match the group first, then the ratings (see <a href="/lead-acid/battery-group-sizes/">group sizes</a>).</li>
-      </ul>
+      <h2>Check before ordering</h2>
+      <p>{categoryNote.check}</p>
+      <p class="muted">
+        CCA values from different standards are not directly comparable; see <a href="/lead-acid/cca/cca-vs-ca/">CCA vs CA</a>.
+        Group size decides physical fit before performance; see <a href="/lead-acid/battery-group-sizes/">group sizes</a>.
+      </p>
 
       <h2>Related knowledge</h2>
       <ul>
