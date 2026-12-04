@@ -799,3 +799,62 @@ This improves the source footprint from 1 to 10 links, but it is still concentra
 
 5. **Product template floor**  
    If the catalogue is expanded, update the product template rather than adding more generic paragraphs; the current 35 SKUs are all distinct.
+
+---
+
+# Round 8 — product scenarios, source panels, editorial views
+
+## R8.1 最新结果
+
+| 维度 | 权重 | R7 | R8 | 加权分 |
+|---|---:|---:|---:|---:|
+| 准确性 | 25% | 60 | **62** | 15.50 |
+| 内容深度 | 20% | 46 | **50** | 10.00 |
+| 原创性 | 15% | 52 | **52** | 7.80 |
+| 读者价值 | 15% | 65 | **68** | 10.20 |
+| 结构与内链 | 10% | 95 | **95** | 9.50 |
+| 证据 | 10% | 10 | **15** | 1.50 |
+| 覆盖 | 5% | 80 | **80** | 4.00 |
+
+**R8 内容分：58.5 / 100。**
+
+## R8.2 新增内容
+
+- 35 个商品页新增 `Illustrative use case` 推演案例，全部标注“illustrative scenario, not a fitment guarantee”
+- 新增 21 个页面的 `Sources and standards bodies` 区块：
+  - SAE、IEC、ISO、CEN-CENELEC、JISC、BCI、UL、UNECE
+  - 真实站外链接从 10 增加到 **53**
+- 新增 15 个页面的 `In our view` 独立立场块，覆盖：
+  - procurement、standards、testing、market、technology、compare
+  - CCA、AGM/EFB、LFP/NMC、sourcing、SAE J537、CCA testing、sulfation、12V LFP、marine
+
+## R8.3 最新实测
+
+```text
+html pages: 217
+title >60 / <30 / …: 0 / 0 / 0
+description outside 140–155: 0
+product body words: 459 / 499 / 605 (min / median / max)
+product pages <400: 0
+product pairs >0.5: 0
+product maximum: 0.452
+product pairs >0.12: 595
+explicit stance pages: 54/217 (25%)
+real external links: 53
+orphan / broken: 0 / 0
+H1 / canonical / noindex: 0 / 0 / 0
+```
+
+## R8.4 仍未完成
+
+1. **595 product pairs >0.12**  
+   The product template now includes scenarios and source panels, but the shared specification/CTA skeleton still makes every product pair exceed the 0.12 threshold. This is a data-page template floor; it cannot be reduced to zero by deleting shared text without making all pages thinner. A true zero requires a different template structure per product category, not more generic prose.
+
+2. **Editorial stance coverage is still 25%**  
+   54/217 pages. The new pages are a start; reaching 70% of editorial pages requires page-specific views across the remaining procurement/standards/testing/market pages.
+
+3. **External links are broader but still generic**  
+   53 links across 6 official domains. Most are standards-body landing pages, not claim-by-claim documents. Add specific manufacturer/regulator documents only where the page relies on them.
+
+4. **Contact and operator disclosure remain blocked**  
+   `worldbatteryhub.com` has no MX record; the three placeholder addresses cannot be presented as working inboxes. Full address, registration number and phone remain owner inputs.
