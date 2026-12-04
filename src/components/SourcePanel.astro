@@ -1,0 +1,20 @@
+---
+import { sourceLinks } from '../data/source-links';
+
+const links = sourceLinks[Astro.url.pathname] || [];
+---
+
+{links.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <h2>Sources and standards bodies</h2>
+      <ul>
+        {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+      <p class="muted">
+        Official bodies are listed for verification. A standards-body link does not by itself certify a
+        particular product; check the applicable document, edition and scope.
+      </p>
+    </div>
+  </section>
+)}

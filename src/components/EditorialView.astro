@@ -1,0 +1,16 @@
+---
+import { editorialViews } from '../data/editorial-views';
+
+const view = editorialViews[Astro.url.pathname] || '';
+---
+
+{view && (
+  <section class="section">
+    <div class="container">
+      <h2>In our view</h2>
+      <div class="takeaways">
+        <p set:html={view}></p>
+      </div>
+    </div>
+  </section>
+)}

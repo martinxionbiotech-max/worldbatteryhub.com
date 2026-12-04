@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import productsData from '../../../data/products.json';
 import { productNotes } from '../../../data/product-notes';
 import { productExtraNotes } from '../../../data/product-extra-notes';
+import { productScenarios } from '../../../data/product-scenarios';
 
 export function getStaticPaths() {
   return productsData.products.map((p) => ({ params: { product: p.id } }));
@@ -68,6 +69,7 @@ const ccaText = cca ? `${cca} A${cca_basis ? ` (${cca_basis})` : ''}` : 'not sta
 const specContext = `The published case is ${dimensionsText}${dimensions_basis ? ` (${dimensions_basis})` : ''}; capacity is ${capacityText} and CCA is ${ccaText}. Dimensions decide whether the battery physically fits the tray, while Ah and CCA describe reserve and cranking performance under the stated test conditions. Confirm the original group, terminal layout, hold-down and test standard before treating this table as a fitment guarantee.`;
 const note = productNotes[p.id] || '';
 const extraNote = productExtraNotes[p.id] || '';
+const scenario = productScenarios[p.id] || '';
 productJsonLd.description = seoDescription;
 
 const knowLinks = {
@@ -138,6 +140,14 @@ const related = productsData.products.filter((x) => x.category === category && x
           <h2>Fitment and substitution</h2>
           <p>{note}</p>
           {extraNote && <p>{extraNote}</p>}
+        </section>
+      )}
+
+      {scenario && (
+        <section>
+          <h2>Illustrative use case</h2>
+          <p>{scenario}</p>
+          <p class="muted"><em>Illustrative scenario, not a fitment guarantee.</em></p>
         </section>
       )}
 

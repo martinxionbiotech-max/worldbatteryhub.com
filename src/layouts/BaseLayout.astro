@@ -2,6 +2,8 @@
 import type { Props } from './types';
 import { descriptionOverrides } from '../data/description-overrides';
 import { titleOverrides } from '../data/title-overrides';
+import EditorialView from '../components/EditorialView.astro';
+import SourcePanel from '../components/SourcePanel.astro';
 
 const { title, description, canonical, ogType = 'website', jsonLd = [], author, dateModified } = Astro.props;
 
@@ -1245,6 +1247,8 @@ const breadcrumbJsonLd = {
         </div>
       </nav>
       <slot />
+      <EditorialView />
+      <SourcePanel />
     </main>
     <footer class="site-footer">
       <div class="container">
