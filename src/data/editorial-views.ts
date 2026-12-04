@@ -1,6 +1,10 @@
 // Page-specific editorial judgements. These are deliberately short and
 // page-owned; the same paragraph is not reused as a sitewide stance block.
 export const editorialViews: Record<string, string> = {
+  '/': 'In our view, a battery site should make the specification chain visible: which number is a fit dimension, which is a test result and which is only a commercial claim. If a page cannot separate those three, it is not ready to support a purchase decision.',
+  '/lithium/': 'In our view, lithium is not a drop-in lead-acid replacement. The chemistry can be better, but only after the charging profile, BMS limits, thermal path and failure containment are specified as one system.',
+  '/clusters/': 'In our view, a cluster is not a buying group. It is a way to show which technical questions share a decision, so the reader can move from a symptom to a specification without losing the trade-offs.',
+  '/tools/': 'In our view, a calculator is a check on an assumption, not a substitute for one. The output is only useful when the input basis and the omitted losses are visible next to the result.',
   '/procurement/': 'The cheapest quotation is rarely the lowest-risk purchase. In our view, a buyer should pay for verified specification, traceable production and a written warranty before paying for a lower unit price.',
   '/standards/': 'A standard number is a scope, not a badge. In our view, the useful question is which edition applies, what it tests and what it deliberately leaves outside its scope.',
   '/testing/': 'A test result is only as useful as its sample and conditions. In our view, a report that does not name the sample, the method and the acceptance limit should not be used to approve a shipment.',
