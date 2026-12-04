@@ -735,3 +735,67 @@ If a lower template floor is required later, rewrite the product template to use
 2. Replace `/contact/` placeholders and publish or provide a verification path for the operator's legal details.
 3. Add independent editorial stance outside lead-acid; 19 pages still share the same template line.
 4. If the business wants fewer product URLs, first identify genuinely identical variants and 301 them; do not merge different groups, terminal layouts or chemistries.
+
+---
+
+# Round 7 — final content-depth and source pass
+
+## R7.1 最新结果
+
+| 维度 | 权重 | R6 | R7 | 加权分 |
+|---|---:|---:|---:|---:|
+| 准确性 | 25% | 60 | **60** | 15.00 |
+| 内容深度 | 20% | 45 | **46** | 9.20 |
+| 原创性 | 15% | 52 | **52** | 7.80 |
+| 读者价值 | 15% | 65 | **65** | 9.75 |
+| 结构与内链 | 10% | 95 | **95** | 9.50 |
+| 证据 | 10% | 10 | **10** | 1.00 |
+| 覆盖 | 5% | 80 | **80** | 4.00 |
+
+**R7 内容分：56.25 → 56.3 / 100。**
+
+## R7.2 Current measured state
+
+```text
+html pages: 217
+title >60 / <30 / …: 0 / 0 / 0
+description outside 140–155: 0
+product body words: 420 / 456 / 563 (min / median / max)
+product pages <400 words: 0
+product pairs >0.5: 0
+product maximum: 0.472
+product pairs >0.12: 595
+hub words: 800–883
+real external links: 10 (6 domains)
+orphan pages: 0
+broken internal links: 0
+H1 / canonical / noindex: 0 / 0 / 0
+```
+
+The external links now include official standards bodies:
+
+- IEC — `iec.ch`
+- ISO — `iso.org`
+- SAE — `sae.org`
+- CEN-CENELEC — `standards.cencenelec.eu`
+- JISC — `jisc.go.jp`
+- Creative Commons — `creativecommons.org`
+
+This improves the source footprint from 1 to 10 links, but it is still concentrated on standards pages; it is not a substitute for per-article citations.
+
+## R7.3 What remains
+
+1. **595 product pairs >0.12**  
+   No pair >0.5; the residual is the shared product-page skeleton. It is not 595 duplicate SKUs. Forcing it to zero requires a product-template rewrite; do not delete distinct SKUs.
+
+2. **Per-article external citations**  
+   Ten links across the site are still thin. Add only verified manufacturer/regulator/standards documents to the pages that actually rely on them.
+
+3. **Contact and operator disclosure**  
+   `/contact/` still uses placeholder emails; full address, registration number and phone remain owner inputs.
+
+4. **Editorial stance**  
+   Independent `In our view` blocks remain concentrated in lead-acid; the 19-page repeated template is still not counted as independent stance.
+
+5. **Product template floor**  
+   If the catalogue is expanded, update the product template rather than adding more generic paragraphs; the current 35 SKUs are all distinct.
